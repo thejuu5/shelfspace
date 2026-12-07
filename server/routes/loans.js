@@ -7,6 +7,7 @@ import { validateLoan } from "../validators/loanValidators.js";
 
 const router = express.Router();
 
+// GET /api/loans?status
 router.get("/", requireAuth, async (req, res) => {
   try {
     const db = await connectDB();
@@ -47,6 +48,41 @@ router.get("/", requireAuth, async (req, res) => {
     res.json(loans);
   } catch {
     res.status(500).json({ error: "Failed to fetch loan items" });
+  }
+});
+
+//GET /api/loans/summary
+router.get("/summary", requireAuth, async (req, res) => {
+  try {
+    const db = await connectDB();
+    const now = new Date();
+    const ownerId = new ObjectId(req.user._id);
+
+    const returnedFilter = {
+      ownerId,
+      ...statusFilter("returned", now),
+    };
+
+    const activeFilter = {
+      ownerId,
+      ...statusFilter("active", now),
+    };
+
+    const overdueFilter = {
+      ownerId,
+      ...statusFilter("overdue", now),
+    };
+
+    const [returned, active, overdue] = await Promise.all([
+      db.collection("loans").countDocuments(returnedFilter),
+      db.collection("loans").countDocuments(activeFilter),
+      db.collection("loans").countDocuments(overdueFilter),
+    ]);
+
+    const summary = { returned, active, overdue };
+    res.json(summary);
+  } catch {
+    res.status(500).json({ error: "Failed to fetch loan counts" });
   }
 });
 
