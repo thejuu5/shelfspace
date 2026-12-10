@@ -27,13 +27,18 @@ function EditItem() {
         data.errors ? data.errors.join(", ") : "Failed to update item"
       );
     }
-    navigate("/library");
+    navigate("/library/browse");
   }
 
   async function handleDelete() {
-    if (!window.confirm("Delete this item?")) return;
+    if (
+      !window.confirm(
+        `Are you sure you want to delete "${item.title}"? Don't worry, you will get a chance to undo this right after.`
+      )
+    )
+      return;
     await fetch(`/api/media/${id}`, { method: "DELETE" });
-    navigate("/library");
+    navigate("/library/browse", { state: { deleted: item } });
   }
 
   if (loading) return <p>Loading...</p>;

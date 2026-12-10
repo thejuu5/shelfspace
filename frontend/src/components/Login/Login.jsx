@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useLocation } from "react-router-dom";
 import "./Login.css";
 
 function Login() {
@@ -8,6 +8,7 @@ function Login() {
   const [error, setError] = useState("");
   const [showPassword, setShowPassword] = useState(false);
   const navigate = useNavigate();
+  const location = useLocation();
 
   async function handleSubmit(e) {
     e.preventDefault();
@@ -29,9 +30,14 @@ function Login() {
   }
 
   return (
-    <div className="login-page">
+    <main className="login-page">
       <form className="login-form" onSubmit={handleSubmit}>
         <h1>Log in</h1>
+        {location.state?.signedUp && !error && (
+          <p className="login-success">
+            Your account was created successfully. Please log in below.
+          </p>
+        )}
         {error && <p className="login-error">{error}</p>}
         <input
           type="email"
@@ -62,7 +68,7 @@ function Login() {
           Don&apos;t have an account? <a href="/signup">Sign up</a>
         </p>
       </form>
-    </div>
+    </main>
   );
 }
 

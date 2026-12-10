@@ -34,16 +34,20 @@ media._id ─────< loans.itemId
 
 ## `users`
 
-| Field          | Type     | Required | Description                                               | Example                    |
-| -------------- | -------- | -------- | --------------------------------------------------------- | -------------------------- |
-| `_id`          | ObjectId | Yes      | Primary key                                               | `ObjectId("6730...")`      |
-| `email`        | String   | Yes      | Login identifier; unique                                  | `"demo@shelfspace.test"`   |
-| `passwordHash` | String   | Yes      | bcrypt hash (cost 10). The plain password is never stored | `"$2b$10$..."`             |
-| `createdAt`    | Date     | Yes      | Account creation time                                     | `2023-04-18T14:02:11.000Z` |
+| Field          | Type     | Required | Description                                                                          | Example                    |
+| -------------- | -------- | -------- | ------------------------------------------------------------------------------------ | -------------------------- |
+| `_id`          | ObjectId | Yes      | Primary key                                                                          | `ObjectId("6730...")`      |
+| `firstName`    | String   | Yes      | Given name, 1–50 letters (spaces, hyphens, apostrophes allowed). Collected at signup | `"Demo"`                   |
+| `lastName`     | String   | Yes      | Family name, same rules as `firstName`. Collected at signup                          | `"User"`                   |
+| `email`        | String   | Yes      | Login identifier; unique. Trimmed and stored in lowercase                            | `"demo@shelfspace.test"`   |
+| `passwordHash` | String   | Yes      | bcrypt hash (cost 10). The plain password is never stored                            | `"$2b$10$..."`             |
+| `createdAt`    | Date     | Yes      | Account creation time                                                                | `2023-04-18T14:02:11.000Z` |
 
 **Seed notes**
 
-- The first user is always the demo account `demo@shelfspace.test`.
+- The first user is always the demo account `demo@shelfspace.test` (first name "Demo", last name "User").
+- Seeded first and last names are generated with Faker, and each email is built from them in lowercase.
+- Accounts created before `firstName` and `lastName` were added have no name fields. The app treats them as optional when reading.
 - All seeded users share one development-only password (see `generateUser.js`).
 - The demo user is weighted to own about 5× more media than other users, so the demo has a full library.
 

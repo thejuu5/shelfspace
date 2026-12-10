@@ -64,3 +64,21 @@ export const TG_GENRES = [
   "Wargame",
   "Worker Placement",
 ];
+
+// Games use friendlier wording for the same three stored statuses.
+const STATUS_LABELS_BY_TYPE = {
+  "Video Game": {
+    Wishlist: "Wishlist",
+    "In Progress": "Currently playing",
+    Finished: "Finished",
+  },
+  "Tabletop Game": {
+    Wishlist: "Wishlist",
+    "In Progress": "Currently playing",
+    Finished: "Played",
+  },
+};
+
+export function statusLabel(mediaType, status) {
+  return STATUS_LABELS_BY_TYPE[mediaType]?.[status] || status;
+}

@@ -109,10 +109,10 @@ function validateBook(body) {
   if (
     body.pageCount === undefined ||
     !Number.isInteger(body.pageCount) ||
-    body.pageCount < 120 ||
-    body.pageCount > 900
+    body.pageCount < 10 ||
+    body.pageCount > 2000
   ) {
-    errors.push("pageCount must be a number between 120 and 900");
+    errors.push("pageCount must be a number between 10 and 2000");
   }
   if (!BOOK_FORMATS.includes(body.format)) {
     errors.push(`format must be one of: ${BOOK_FORMATS.join(", ")}`);

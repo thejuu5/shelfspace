@@ -10,7 +10,10 @@ export default function initializePassport(passport) {
       async (email, password, done) => {
         try {
           const db = await connectDB();
-          const user = await db.collection("users").findOne({ email });
+          const user = await db.collection("users").findOne({
+            email:
+              typeof email === "string" ? email.trim().toLowerCase() : email,
+          });
           if (!user)
             return done(null, false, { message: "No user with that email" });
 

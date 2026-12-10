@@ -22,13 +22,28 @@ function Home() {
         <h2>How it works</h2>
         <ol>
           <li>
-            <strong>Sign up</strong> with an email and password, or log in.
+            <strong>Sign up</strong> with your first and last name, an email and
+            a password. You will see a confirmation message, then log in to open
+            your library.
           </li>
           <li>
-            <strong>My Library</strong> lists your collection. Use{" "}
-            <strong>+ Add item</strong> to catalog something new, the search box
-            and status filter to find items, and <strong>Update</strong> /{" "}
-            <strong>Delete</strong> on each row to change them.
+            <strong>My Library</strong> is your home base, with three cards:
+            <ul>
+              <li>
+                <strong>Browse library</strong>: search by title and filter by
+                type, then use <strong>Update</strong> or{" "}
+                <strong>Delete</strong> on any item. If you delete something by
+                mistake, click <strong>Undo</strong>.
+              </li>
+              <li>
+                <strong>Add an item</strong>: pick a book, movie, video game or
+                tabletop game, then fill in its details.
+              </li>
+              <li>
+                <strong>View by status</strong>: see your items grouped as
+                Wishlist, In Progress and Finished.
+              </li>
+            </ul>
           </li>
           <li>
             <strong>My Loans</strong> lists everything you&apos;ve lent.

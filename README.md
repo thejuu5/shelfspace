@@ -34,7 +34,7 @@ Every user has a private account and sees only their own library and loans.
 
 ### Personal Library
 
-- Catalog books, movies, video games, and tabletop games — each with its own relevant fields (author and ISBN for books, director and runtime for movies, platform and ESRB rating for video games, player count and designer for tabletop games).
+- Catalog books, movies, video games, and tabletop games, each with its own relevant fields (author and ISBN for books, director and runtime for movies, platform and ESRB rating for video games, player count and designer for tabletop games).
 - Add, edit, and delete items from your collection at any time.
 - Search by title and filter by status (Wishlist, In Progress, Finished) or genre to quickly find what you’re looking for.
 
@@ -220,10 +220,10 @@ See [docs/dataDictionary.md](docs/dataDictionary.md) for every field in each col
 
 - The design document identifies these items as outside the approved scope:
 - Online notifications or automated email/SMS reminders for overdue loans.
-- Borrower accounts — borrowers are not app users and cannot log in to see their own loan history.
+- Borrower accounts: borrowers are not app users and cannot log in to see their own loan history.
 - Barcode or ISBN/UPC scanning to auto-fill item details.
 - Image or cover art uploads for library items.
-- Public or shared libraries — each user’s library and loans are private to that account only.
+- Public or shared libraries: each user’s library and loans are private to that account only.
 - Payment or rental fee tracking between owner and borrower.
 
 ## Use of AI
