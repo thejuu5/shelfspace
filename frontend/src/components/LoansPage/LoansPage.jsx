@@ -49,7 +49,7 @@ function LoansPage() {
   }
 
   return (
-    <div className="loans-page">
+    <main className="loans-page">
       <div className="loans-controls">
         <select value={status} onChange={(e) => setStatus(e.target.value)}>
           <option value="">All Statuses</option>
@@ -75,7 +75,7 @@ function LoansPage() {
         ))}
         {loans.length === 0 && <p className="loans-empty">No loans found.</p>}
       </div>
-    </div>
+    </main>
   );
 }
 export default LoansPage;

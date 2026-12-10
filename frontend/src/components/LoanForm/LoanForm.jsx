@@ -58,83 +58,89 @@ function LoanForm({
   }
 
   return (
-    <form className="loan-form" onSubmit={handleSubmit}>
-      <h2>Add or Update Loan</h2>
-      {error && <p className="loan-form-error">{error}</p>}
+    <main>
+      <form className="loan-form" onSubmit={handleSubmit}>
+        <h2>Add or Update Loan</h2>
+        {error && <p className="loan-form-error">{error}</p>}
 
-      <label className="loan-item-form">
-        Item
-        <select
-          value={form.itemId}
-          onChange={(e) => update("itemId", e.target.value)}
-          required
-          disabled={Boolean(initialValues)}
-        >
-          <option value="">Choose an item…</option>
-          {mediaItems.map((m) => (
-            <option key={m._id} value={m._id}>
-              {m.title} ({m.mediaType})
-            </option>
-          ))}
-        </select>
-      </label>
+        <label className="loan-item-form">
+          Item
+          <select
+            value={form.itemId}
+            onChange={(e) => update("itemId", e.target.value)}
+            required
+            disabled={Boolean(initialValues)}
+          >
+            <option value="">Choose an item…</option>
+            {mediaItems.map((m) => (
+              <option key={m._id} value={m._id}>
+                {m.title} ({m.mediaType})
+              </option>
+            ))}
+          </select>
+        </label>
 
-      <label className="loan-item-form">
-        Borrower
-        <input
-          value={form.borrowerName}
-          onChange={(e) => update("borrowerName", e.target.value)}
-          required
-        />
-      </label>
+        <label className="loan-item-form">
+          Borrower
+          <input
+            value={form.borrowerName}
+            onChange={(e) => update("borrowerName", e.target.value)}
+            required
+          />
+        </label>
 
-      <label className="loan-item-form">
-        Borrower Email
-        <input
-          type="email"
-          value={form.borrowerEmail}
-          onChange={(e) => update("borrowerEmail", e.target.value)}
-        />
-      </label>
+        <label className="loan-item-form">
+          Borrower Email
+          <input
+            type="email"
+            value={form.borrowerEmail}
+            onChange={(e) => update("borrowerEmail", e.target.value)}
+          />
+        </label>
 
-      <label className="loan-item-form">
-        Loan Date
-        <input
-          type="date"
-          value={form.dateOut}
-          onChange={(e) => update("dateOut", e.target.value)}
-          required
-        />
-      </label>
+        <label className="loan-item-form">
+          Loan Date
+          <input
+            type="date"
+            value={form.dateOut}
+            onChange={(e) => update("dateOut", e.target.value)}
+            required
+          />
+        </label>
 
-      <label className="loan-item-form">
-        Due Date
-        <input
-          type="date"
-          value={form.dueDate}
-          onChange={(e) => update("dueDate", e.target.value)}
-          required
-        />
-      </label>
+        <label className="loan-item-form">
+          Due Date
+          <input
+            type="date"
+            value={form.dueDate}
+            onChange={(e) => update("dueDate", e.target.value)}
+            required
+          />
+        </label>
 
-      <label className="loan-item-form">
-        Return Date
-        <input
-          type="date"
-          value={form.dateReturned}
-          onChange={(e) => update("dateReturned", e.target.value)}
-        />
-      </label>
+        <label className="loan-item-form">
+          Return Date
+          <input
+            type="date"
+            value={form.dateReturned}
+            onChange={(e) => update("dateReturned", e.target.value)}
+          />
+        </label>
 
-      <div className="loan-form-actions">
-        <button type="submit">{submitLabel}</button>
-        {onDelete && (
-          <button type="button" className="loan-form-delete" onClick={onDelete}>
-            Delete item
-          </button>
-        )}
-      </div>
-    </form>
+        <div className="loan-form-actions">
+          <button type="submit">{submitLabel}</button>
+          {onDelete && (
+            <button
+              type="button"
+              className="loan-form-delete"
+              onClick={onDelete}
+            >
+              Delete item
+            </button>
+          )}
+        </div>
+      </form>
+    </main>
   );
 }
 
