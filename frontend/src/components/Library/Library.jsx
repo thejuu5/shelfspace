@@ -125,12 +125,17 @@ function Library() {
           </div>
         </div>
         <div className="browse-card-actions">
-          <Link to={`/edit-item/${item._id}`} className="browse-update">
+          <Link
+            to={`/edit-item/${item._id}`}
+            className="browse-update"
+            aria-label={`Update ${item.title}`}
+          >
             Update
           </Link>
           <button
             type="button"
             className="browse-delete"
+            aria-label={`Delete ${item.title}`}
             onClick={() => handleDelete(item)}
           >
             Delete
