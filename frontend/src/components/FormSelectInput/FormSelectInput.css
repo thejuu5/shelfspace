@@ -1,0 +1,3 @@
+.form-field select.has-error {
+  border-color: var(--color-danger);
+}
