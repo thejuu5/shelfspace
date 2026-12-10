@@ -7,9 +7,36 @@ const router = express.Router();
 
 router.post("/signup", async (req, res) => {
   try {
-    const { email, password } = req.body;
-    if (!email || !password)
-      return res.status(400).json({ error: "Email and password required" });
+    const { firstName, lastName, password } = req.body;
+    const email =
+      typeof req.body.email === "string"
+        ? req.body.email.trim().toLowerCase()
+        : "";
+    const nameRegex = /^[A-Za-z][A-Za-z\s'-]{0,49}$/;
+    const first = typeof firstName === "string" ? firstName.trim() : "";
+    const last = typeof lastName === "string" ? lastName.trim() : "";
+    if (!nameRegex.test(first)) {
+      return res.status(400).json({
+        error:
+          "First name is required (letters, spaces, hyphens and apostrophes only, up to 50 characters)",
+      });
+    }
+    if (!nameRegex.test(last)) {
+      return res.status(400).json({
+        error:
+          "Last name is required (letters, spaces, hyphens and apostrophes only, up to 50 characters)",
+      });
+    }
+    if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      return res
+        .status(400)
+        .json({ error: "Please enter a valid email address" });
+    }
+    if (!password || password.length < 8) {
+      return res
+        .status(400)
+        .json({ error: "Password must be at least 8 characters" });
+    }
 
     const db = await connectDB();
     const existing = await db.collection("users").findOne({ email });
@@ -17,15 +44,15 @@ router.post("/signup", async (req, res) => {
       return res.status(409).json({ error: "Email already in use" });
 
     const passwordHash = await bcrypt.hash(password, 10);
-    const result = await db
-      .collection("users")
-      .insertOne({ email, passwordHash, createdAt: new Date() });
-
-    req.login({ _id: result.insertedId, email }, (err) => {
-      if (err)
-        return res.status(500).json({ error: "Login after signup failed" });
-      res.status(201).json({ email });
+    await db.collection("users").insertOne({
+      firstName: first,
+      lastName: last,
+      email,
+      passwordHash,
+      createdAt: new Date(),
     });
+
+    res.status(201).json({ email, firstName: first, lastName: last });
   } catch {
     res.status(500).json({ error: "Signup failed" });
   }
@@ -45,7 +72,7 @@ router.post("/logout", (req, res) => {
 router.get("/me", (req, res) => {
   if (!req.isAuthenticated())
     return res.status(401).json({ error: "Not logged in" });
-  res.json({ email: req.user.email });
+  res.json({ email: req.user.email, firstName: req.user.firstName });
 });
 
 export default router;

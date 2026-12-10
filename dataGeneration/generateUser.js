@@ -9,7 +9,10 @@ const createUser = (passwordHash) => {
   const lastName = faker.person.lastName();
   return {
     _id: new ObjectId(),
-    email: faker.internet.email({ firstName, lastName }),
+    firstName,
+    lastName,
+    // Emails are stored lowercase, which is how signup and login compare them.
+    email: faker.internet.email({ firstName, lastName }).toLowerCase(),
     passwordHash,
     createdAt: faker.date.past({ years: 5 }),
   };
@@ -19,6 +22,8 @@ export const generateUsers = async (count) => {
   const passwordHash = await bcrypt.hash(SEED_PASSWORD, 10);
   const demoUser = {
     ...createUser(passwordHash),
+    firstName: "Demo",
+    lastName: "User",
     email: "demo@shelfspace.test",
   };
 
