@@ -31,9 +31,17 @@ function Library() {
     if (status) params.set("status", status);
     if (mediaType) params.set("mediaType", mediaType);
     fetch(`/api/media?${params.toString()}`)
-      .then((res) => res.json())
+      .then((res) => {
+        // The session is kept in server memory, so it is lost when the
+        // server restarts. Send the user back to log in instead of crashing.
+        if (res.status === 401) {
+          navigate("/login");
+          return [];
+        }
+        return res.json();
+      })
       .then((data) => {
-        setItems(data);
+        setItems(Array.isArray(data) ? data : []);
         setLoaded(true);
       });
   }
