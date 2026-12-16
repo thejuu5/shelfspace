@@ -13,6 +13,8 @@ function Library() {
     if (search) params.set("search", search);
     if (status) params.set("status", status);
     fetch(`/api/media?${params.toString()}`)
+    /* Check that res.ok is true here to avoid potential issues. It will store an error response 
+       as if it correctly received the data and may crash your map later in the code. */
       .then((res) => res.json())
       .then((data) => setItems(data));
   }

@@ -1,6 +1,9 @@
 import { useNavigate } from "react-router-dom";
 import MediaItemForm from "../MediaItemForm/MediaItemForm";
 
+/* Adding some brief comments like docstrings may be helpful to 
+   better understand what each component does */
+
 function AddItem() {
   const navigate = useNavigate();
 

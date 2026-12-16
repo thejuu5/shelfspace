@@ -13,6 +13,9 @@ router.get("/", requireAuth, async (req, res) => {
     const now = new Date();
     const { status } = req.query;
 
+    /* Same issue as below with getLoanStatus and due date validation: this will cause 
+        an issue with loans being due on their due date not after. Convert to full date 
+        with time at the end of the day for comparison in utils/loanStatus.js. */
     const statusConditions = statusFilter(status, now);
 
     if (status && !statusConditions) {
@@ -105,6 +108,8 @@ router.post("/", requireAuth, async (req, res) => {
     res.status(201).json({
       _id: result.insertedId,
       ...newLoan,
+      /* getLoanStatus will cause an issue with loans being due on their due date not after. 
+         Convert to full date with time at the end of the day for comparison in utils/loanStatus.js. */
       status: getLoanStatus(newLoan, new Date()),
     });
   } catch {

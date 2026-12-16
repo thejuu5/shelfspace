@@ -14,6 +14,7 @@ function LoansPage() {
     if (status) params.set("status", status);
     const res = await fetch(`/api/loans?${params.toString()}`);
     if (res.status === 401) {
+      // Auth redirect shouldn't live in this function since it is a page level function. You may want to use auth context to deal with it.
       navigate("/login");
       return;
     }

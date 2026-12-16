@@ -1,5 +1,7 @@
 import { faker } from "@faker-js/faker";
 
+// I like how you used faker here to generate your test data. It is a good idea that I hadn't thought of.
+
 function convertDay(days) {
   return days * 24 * 60 * 60 * 1000;
 }
