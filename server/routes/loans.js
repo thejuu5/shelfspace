@@ -4,7 +4,7 @@ import { connectDB } from "../db.js";
 import requireAuth from "../middleware/requireAuth.js";
 import { getLoanStatus, statusFilter } from "../utils/loanStatus.js";
 import { validateLoan } from "../validators/loanValidators.js";
-import { escapeRegex } from "../utils/escapeRegex.js";
+import { escapeRegex } from "../utils/escapeRegex.js"; 
 
 const router = express.Router();
 
